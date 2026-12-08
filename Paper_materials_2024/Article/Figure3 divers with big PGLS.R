@@ -56,6 +56,7 @@ t.test(df_dive_final[df_dive_final$diving == "Non-diving birds",]$GhAhSkew, df_d
 feathertree <- read.nexus("../Work_with_Andrey/Ultrametric_feathertree.nex")
 feathertree$node.label <- NULL
 row.names(df_dive_final) = df_dive_final$Species
+
 name.check(feathertree, df_dive_final)
 df_dive_final[df_dive_final$Species == "Agapornis_pullarius" | df_dive_final$Species == "Mergus_squamatus" | df_dive_final$Species == "Vestiaria_coccinea",] = NA
 df_dive_final = na.omit(df_dive_final)
@@ -201,7 +202,7 @@ pgls_3_5_1 = gls(loggh~exp_div*exp_flight+logmass,
 summary(pgls_3_5_1)
 
 
-
+#this one
 pgls_3_6 = gls(GhAhSkew~abtd*abtf,
                data=df_divegls, correlation=corLambda_3)
 summary(pgls_3_6)
